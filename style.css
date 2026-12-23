@@ -411,6 +411,62 @@ button.btn { font-family: inherit; font-size: 1rem; cursor: pointer; border: 0; 
   50% { opacity: 0.93; }
 }
 
+/* Mobile: white jagged panel moves to the top (teeth along its bottom edge),
+   content goes full width with more breathing room */
+@keyframes slide-top-panel {
+  to { background-position: calc(var(--jag) * 2) 100%, 0 0; }
+}
+
+@media (max-width: 768px) {
+  :root { --tile: 36px; }
+  html { scroll-padding-top: calc(5vh + 18px + 12px); }
+
+  .zig { --band: 5vh; --tooth: 18px; }
+
+  .zig-left {
+    --jag: 24px;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    z-index: 40;
+    gap: 10px;
+    padding: calc(5vh + 18px + 20px) 20px calc(var(--jag) + 22px);
+    text-align: center;
+  }
+  .zig-left::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 20,20 40,0' fill='%23ffffff'/%3E%3C/svg%3E")
+        0 100% / calc(var(--jag) * 2) var(--jag) repeat-x,
+      linear-gradient(#fff, #fff) 0 0 / 100% calc(100% - var(--jag) + 1px) no-repeat;
+    animation: slide-top-panel 6s linear infinite;
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.2));
+  }
+
+  .logo-wrap { --size: min(52vw, 200px); }
+  .side-tag { font-size: 1rem; letter-spacing: 2px; }
+  .funky-warn { margin-top: 12px; margin-bottom: 0; }
+  .btn.funky { height: 34px; }
+
+  .ring { width: 110vmin; height: 110vmin; top: -30vmin; right: -35vmin; opacity: 0.35; }
+
+  .content {
+    margin-left: 0;
+    min-height: 0;
+    padding: 28px 18px calc(5vh + 18px + 32px);
+  }
+  .content section { margin-bottom: 44px; }
+  .content h1 { font-size: clamp(2.6rem, 14vw, 4rem); margin-bottom: 18px; }
+  .content h2 { font-size: 2rem; margin-bottom: 20px; }
+  .tagline { margin: 12px 0 24px; }
+
+  .buttons { gap: 16px 14px; }
+  .btn { padding: 12px 20px; }
+  .hero .btn { flex: 1 1 100%; text-align: center; }
+
+  .panel, .card { padding: 18px; line-height: 1.5; }
+  .panel img { margin: 4px !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::before, .scanlines, .zig, .zig-left::before, .ring { animation: none; }
 }
