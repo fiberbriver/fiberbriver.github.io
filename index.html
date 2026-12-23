@@ -30,8 +30,9 @@
   <main class="content">
     <section class="hero">
       <p class="eyebrow">welcome to</p>
+      <br>
       <h1>fiberbriver</h1>
-      <p class="tagline">hey hey check this out</p>
+      <p class="tagline" id="splash">hey hey check this out</p>
       <div class="buttons">
         <a class="btn twitch" href="https://twitch.tv/fiberbriver" target="_blank" rel="noopener">Watch on Twitch</a>
         <a class="btn youtube" href="https://www.youtube.com/@fiberbriver" target="_blank" rel="noopener">YouTube Main Channel</a>
@@ -73,18 +74,27 @@
     (function () {
       var layer = document.querySelector(".ripple-layer");
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      function drop() {
+      function spawn(left, top, onEnd) {
         var r = document.createElement("div");
         r.className = "ripple";
-        r.style.left = (Math.random() * 100) + "%";
-        r.style.top = (Math.random() * 100) + "%";
+        r.style.left = left;
+        r.style.top = top;
         r.addEventListener("animationend", function () {
           r.remove();
-          setTimeout(drop, 300 + Math.random() * 900);
+          if (onEnd) onEnd();
         });
         layer.appendChild(r);
       }
+      function drop() {
+        spawn((Math.random() * 100) + "%", (Math.random() * 100) + "%", function () {
+          setTimeout(drop, 300 + Math.random() * 900);
+        });
+      }
       drop();
+      // ripple at the cursor / tap position on click
+      document.addEventListener("pointerdown", function (e) {
+        spawn(e.clientX + "px", e.clientY + "px");
+      });
     })();
   </script>
   <script>
@@ -101,6 +111,16 @@
             btn.textContent = "funky machine broke :(";
           });
       });
+    })();
+  </script>
+  <script>
+    // random splash text from splashes.json (falls back to the default line)
+    (function () {
+      var el = document.getElementById("splash");
+      fetch("splashes.json", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (list) { el.textContent = list[Math.floor(Math.random() * list.length)]; })
+        .catch(function () {});
     })();
   </script>
   <script>
