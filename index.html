@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fiberbriver</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // random hue shift per page load
+    // 1/3 chance of the default palette (0deg)
+    var hue = Math.random() < 1 / 3 ? 0 : Math.floor(Math.random() * 360);
+    document.documentElement.style.setProperty("--hue", hue + "deg");
+  </script>
+</head>
+<body>
+  <div class="bg"></div>
+  <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="ringpath" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+      <text><textPath href="#ringpath" textLength="510" lengthAdjust="spacing">welcome to my dope ass site &#8226; welcome to my dope ass site &#8226;</textPath></text>
+    </svg>
+  <aside class="zig zig-left"><div class="logo-wrap">
+      <img src="images/fiberlogo_solo.png" alt="FiberBriver logo">
+    </div>
+    <p class="side-tag">the streamz of your dreamz</p>
+    <p class="funky-warn">bored? click this vvv</p>
+    <button type="button" class="btn funky" id="funky">I'm Feeling Funky</button>
+  </aside>
+  <header class="zig zig-top"></header>
+  <footer class="zig zig-bottom"></footer>
+  <main class="content">
+    <section class="hero">
+      <p class="eyebrow">welcome to</p>
+      <h1>fiberbriver</h1>
+      <p class="tagline">hey hey check this out</p>
+      <div class="buttons">
+        <a class="btn twitch" href="https://twitch.tv/fiberbriver" target="_blank" rel="noopener">Watch on Twitch</a>
+        <a class="btn youtube" href="https://www.youtube.com/@fiberbriver" target="_blank" rel="noopener">YouTube Main Channel</a>
+        <a class="btn youtube" href="https://www.youtube.com/@fiberbrivods" target="_blank" rel="noopener">Stream VODs</a>
+      </div>
+    </section>
+
+    <section id="live">
+      <h2>live</h2>
+      <div class="panel">
+        <div class="embed" id="twitch-embed"><a class="btn twitch" href="https://twitch.tv/fiberbriver" target="_blank" rel="noopener">Watch fiberbriver on Twitch</a></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>about</h2>
+      <div class="panel"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p></div>
+    </section>
+
+    <section id="contact">
+      <h2>follow</h2>
+      <div class="buttons">
+        <a class="btn twitch" href="https://twitch.tv/fiberbriver" target="_blank" rel="noopener">Twitch</a>
+        <a class="btn youtube" href="https://www.youtube.com/@fiberbriver" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn youtube" href="https://www.youtube.com/@fiberbrivods" target="_blank" rel="noopener">VODs</a>
+        <a class="btn" href="https://bsky.app/profile/fiberbriver.com" target="_blank" rel="noopener">Bluesky</a>
+        <a class="btn" href="https://discord.gg/T47QKXwmms" target="_blank" rel="noopener">Discord</a>
+        <a class="btn" href="https://github.com/fiberbriver" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+  <div class="ripple-layer"></div>
+  <div class="scanlines"></div>
+  <script>
+    (function () {
+      var layer = document.querySelector(".ripple-layer");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      function drop() {
+        var r = document.createElement("div");
+        r.className = "ripple";
+        r.style.left = (Math.random() * 100) + "%";
+        r.style.top = (Math.random() * 100) + "%";
+        r.addEventListener("animationend", function () {
+          r.remove();
+          setTimeout(drop, 300 + Math.random() * 900);
+        });
+        layer.appendChild(r);
+      }
+      drop();
+    })();
+  </script>
+  <script>
+    // "im feeling funky": open a random link from links.json
+    (function () {
+      var btn = document.getElementById("funky");
+      btn.addEventListener("click", function () {
+        fetch("links.json")
+          .then(function (r) { return r.json(); })
+          .then(function (links) {
+            window.open(links[Math.floor(Math.random() * links.length)], "_blank", "noopener");
+          })
+          .catch(function () {
+            btn.textContent = "funky machine broke :(";
+          });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var box = document.getElementById("twitch-embed");
+      var url = "https://twitch.tv/fiberbriver";
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        var f = document.createElement("iframe");
+        f.src = "https://player.twitch.tv/?channel=fiberbriver&parent=" + encodeURIComponent(location.hostname);
+        f.allowFullscreen = true;
+        f.title = "fiberbriver on Twitch";
+        box.innerHTML = "";
+        box.appendChild(f);
+      } else {
+        box.innerHTML = '<a class="btn twitch" href="' + url + '" target="_blank" rel="noopener">Watch fiberbriver on Twitch</a>';
+      }
+    })();
+  </script>
+</body>
+</html>
